@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Machines</title>
+</head>
+<body>
+
+<h2>Machines</h2>
+
+<a href="/machines/new/">Add Machine</a>
+
+<ul>
+    {% for m in object_list %}
+        <li>
+            {{ m.name }} — tank: {{ m.tank_size }} L
+        </li>
+    {% empty %}
+        <li>No machines</li>
+    {% endfor %}
+</ul>
+
+<a href="/">Home</a>
+
+</body>
+</html>

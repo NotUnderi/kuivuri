@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Fuel Events</title>
+</head>
+<body>
+
+<h2>Fuel Events</h2>
+
+<a href="/fuel/new/">Add Fuel Event</a>
+
+<ul>
+    {% for f in object_list %}
+        <li>
+            {{ f.time }} — {{ f.machine.name }} — {{ f.fuel_amount }} L
+        </li>
+    {% empty %}
+        <li>No fuel events</li>
+    {% endfor %}
+</ul>
+
+<a href="/">Home</a>
+
+</body>
+</html>

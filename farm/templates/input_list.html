@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Input Events</title>
+</head>
+<body>
+
+<h2>Input Events</h2>
+
+<a href="/input/new/">Add Input Event</a>
+
+<ul>
+    {% for i in object_list %}
+        <li>
+            {{ i.time }} — {{ i.field.name }}
+            | Seed: {{ i.seed_amount }}
+            | Fertilizer: {{ i.fertilizer_amount }}
+            | Starter: {{ i.starter_amount }}
+        </li>
+    {% empty %}
+        <li>No input events</li>
+    {% endfor %}
+</ul>
+
+<a href="/">Home</a>
+
+</body>
+</html>

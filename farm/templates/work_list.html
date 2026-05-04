@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Work Events</title>
+</head>
+<body>
+
+<h2>Work Events</h2>
+
+<a href="/work/new/">Add Work Event</a>
+
+<ul>
+    {% for w in object_list %}
+        <li>
+            {{ w.time }} — {{ w.machine.name }} — {{ w.field.name }} — {{ w.task_type }} — {{ w.engine_hours }} h
+        </li>
+    {% empty %}
+        <li>No work events</li>
+    {% endfor %}
+</ul>
+
+<a href="/">Home</a>
+
+</body>
+</html>

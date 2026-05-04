@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Harvest Events</title>
+</head>
+<body>
+
+<h2>Harvest Events</h2>
+
+<a href="/harvest/new/">Add Harvest Event</a>
+
+<ul>
+    {% for h in object_list %}
+        <li>
+            {{ h.time }} — {{ h.field.name }}
+            | Amount: {{ h.grain_amount }} m³
+            | Weight: {{ h.grain_weight }} kg/hl
+            | Moisture: {{ h.grain_moisture }}
+        </li>
+    {% empty %}
+        <li>No harvest events</li>
+    {% endfor %}
+</ul>
+
+<a href="/">Home</a>
+
+</body>
+</html>
