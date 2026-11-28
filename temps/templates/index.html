@@ -1,160 +1,30 @@
-{% load static %}
+{% extends "base.html" %}
+{% load i18n %}
 
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Lämmöt</title>
-    <meta charset="utf-8">
-
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.3.1/dist/css/bootstrap.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-
-    <style>
-    body {
-        background: #f3f6fb;
-        color: #1f2937;
-        font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-    }
-
-    .app-header {
-        text-align: center;
-        margin-top: 40px;
-        margin-bottom: 30px;
-    }
-
-    .app-header h2 {
-        font-weight: 800;
-        color: #2563eb;
-    }
-
-    .card {
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
-        border-radius: 16px;
-        box-shadow: 0 6px 18px rgba(0,0,0,0.06);
-    }
-
-    .card-title {
-        color: #1d4ed8;
-        font-weight: 600;
-    }
-
-    .temp-block {
-        padding: 16px 0;
-    }
-
-    .data-label {
-        color: #6b7280;
-        font-size: 0.95rem;
-        font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        margin-top: 8px;
-        display: block;
-    }
-
-    .temp-value {
-        font-size: 2rem;
-        font-weight: 700;
-        color: #f59e0b;
-    }
-
-    .humidity-value {
-        color: #0ea5e9;
-        font-size: 1.5rem;
-        font-weight: 600;
-    }
-
-    .humidity-label {
-        color: #6b7280;
-        font-size: 0.95rem;
-        font-weight: 500;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-    }
-
-    .temp-source {
-        color: #2563eb;
-        font-weight: 600;
-        font-size: 1.1rem;
-        margin-bottom: 12px;
-    }
-
-    .timestamp {
-        color: #9ca3af;
-        font-size: 0.85rem;
-        margin-top: 8px;
-        font-style: italic;
-    }
-
-    hr {
-        border-color: #e5e7eb;
-    }
-
-    iframe {
-        border-radius: 12px;
-        border: none;
-    }
-
-    .container {
-        max-width: 1000px;
-    }
-</style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <div class="app-header">
-        <h2>Kuivurin status</h2>
-        <p class="text-muted">Reaaliaikainen lämpötilaseuranta</p>
-    </div>
-
-    <div class="row">
-
-        <div class="col-md-12 mb-4">
-            <div class="card">
-                <div class="card-body">
-
-                    <h5 class="card-title">Viimeisimmät lämpötilat</h5>
-
-                    {% for source, latest_temp in latest_temps.items %}
-                        <div class="temp-block">
-                            <div class="temp-source">{{ source }}</div> 
-                            <div>
-                                <span class="data-label">Poistoilman lämpötila:</span>
-                                <span class="temp-value" id="latest-temp-{{ source }}">{{ latest_temp.temp }}</span>°C
-                            </div>
-                            <div>
-                                <span class="humidity-label">Poistoilman kosteus:</span>
-                                <span class="humidity-value" id="latest-humidity-{{ source }}">{{ latest_temp.humidity }}</span>%
-                            </div>
-                            <div class="timestamp">
-                                {{ latest_temp.time|date:"H:i:s d.m.Y" }}
-                            </div>
-                        </div>
-
-                        {% if not forloop.last %}
-                            <hr>
-                        {% endif %}
-                    {% endfor %}
-
-                </div>
-            </div>
-        </div>
-
-        <div class="col-md-12">
-            <div class="card">
-                <div class="card-body">
-                    <h5 class="card-title">Historia</h5>
-                    <iframe width="100%" height="600" src="{% url 'line_chart' %}"></iframe>
-                </div>
-            </div>
-        </div>
-
-    </div>
+{% block title %}{% translate "Dryer Status" %}{% endblock %}
+{% block content %}
+<header class="hero">
+    <h1>{% translate "Dryer Status" %}</h1>
+    <p>{% translate "Latest sensor readings" %}</p>
+</header>
+<div class="metrics">
+    {% for source, reading in latest_temps.items %}
+        <section class="panel">
+            <h2>{{ source }}</h2>
+            <dl class="metric">
+                <dt>{% translate "Temperature" %}</dt>
+                <dd id="latest-temp-{{ source }}">{{ reading.temp }} <small>°C</small></dd>
+                <dt>{% translate "Humidity" %}</dt>
+                <dd id="latest-humidity-{{ source }}">{{ reading.humidity }} <small>%</small></dd>
+            </dl>
+            <p class="muted">{{ reading.time|date:"DATETIME_FORMAT" }}</p>
+        </section>
+    {% empty %}
+        <p class="panel muted">{% translate "No sensor readings yet." %}</p>
+    {% endfor %}
 </div>
-
-</body>
-</html>
+<section class="panel">
+    <h2>{% translate "History" %}</h2>
+    <iframe class="dryer-chart" title="{% translate 'Sensor history chart' %}" src="{% url 'line_chart' %}"></iframe>
+</section>
+{% endblock %}

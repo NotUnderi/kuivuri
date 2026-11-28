@@ -1,25 +1,21 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Work Events</title>
-</head>
-<body>
+{% extends "base.html" %}
+{% load i18n %}
 
-<h2>Work Events</h2>
-
-<a href="/work/new/">Add Work Event</a>
-
-<ul>
-    {% for w in object_list %}
-        <li>
-            {{ w.time }} — {{ w.machine.name }} — {{ w.field.name }} — {{ w.task_type }} — {{ w.engine_hours }} h
-        </li>
-    {% empty %}
-        <li>No work events</li>
-    {% endfor %}
-</ul>
-
-<a href="/">Home</a>
-
-</body>
-</html>
+{% block title %}{% translate "Work Events" %}{% endblock %}
+{% block content %}
+<header class="page-heading">
+    <h1>{% translate "Work Events" %}</h1>
+    {% if not demo_mode %}<a class="button button-primary" href="{% url 'work_create' %}">{% translate "Add work event" %}</a>{% endif %}
+</header>
+<section class="panel">
+    <ul class="record-list">
+        {% for w in object_list %}
+            <li>
+                {{ w.time }} — {{ w.machine.name }} — {{ w.field.name }} — {{ w.get_task_type_display }} — {{ w.engine_hours }} h
+            </li>
+        {% empty %}
+            <li>{% translate "No work events" %}</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

@@ -1,28 +1,24 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Input Events</title>
-</head>
-<body>
+{% extends "base.html" %}
+{% load i18n %}
 
-<h2>Input Events</h2>
-
-<a href="/input/new/">Add Input Event</a>
-
-<ul>
-    {% for i in object_list %}
-        <li>
-            {{ i.time }} — {{ i.field.name }}
-            | Seed: {{ i.seed_amount }}
-            | Fertilizer: {{ i.fertilizer_amount }}
-            | Starter: {{ i.starter_amount }}
-        </li>
-    {% empty %}
-        <li>No input events</li>
-    {% endfor %}
-</ul>
-
-<a href="/">Home</a>
-
-</body>
-</html>
+{% block title %}{% translate "Input Events" %}{% endblock %}
+{% block content %}
+<header class="page-heading">
+    <h1>{% translate "Input Events" %}</h1>
+    {% if not demo_mode %}<a class="button button-primary" href="{% url 'input_create' %}">{% translate "Add input event" %}</a>{% endif %}
+</header>
+<section class="panel">
+    <ul class="record-list">
+        {% for i in object_list %}
+            <li>
+                {{ i.time }} — {{ i.field.name }}
+                | {% translate "Seed" %}: {{ i.seed_amount }}
+                | {% translate "Fertilizer" %}: {{ i.fertilizer_amount }}
+                | {% translate "Starter" %}: {{ i.starter_amount }}
+            </li>
+        {% empty %}
+            <li>{% translate "No input events" %}</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

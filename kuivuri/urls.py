@@ -18,6 +18,7 @@ from django.contrib import admin
 from django.urls import include,path
 
 urlpatterns = [
+    path('i18n/', include('django.conf.urls.i18n')),
     path('temps/', include("temps.urls")),
     path('', include("farm.urls")),
 ]

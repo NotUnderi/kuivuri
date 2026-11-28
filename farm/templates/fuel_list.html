@@ -1,25 +1,21 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Fuel Events</title>
-</head>
-<body>
+{% extends "base.html" %}
+{% load i18n %}
 
-<h2>Fuel Events</h2>
-
-<a href="/fuel/new/">Add Fuel Event</a>
-
-<ul>
-    {% for f in object_list %}
-        <li>
-            {{ f.time }} — {{ f.machine.name }} — {{ f.fuel_amount }} L
-        </li>
-    {% empty %}
-        <li>No fuel events</li>
-    {% endfor %}
-</ul>
-
-<a href="/">Home</a>
-
-</body>
-</html>
+{% block title %}{% translate "Fuel Events" %}{% endblock %}
+{% block content %}
+<header class="page-heading">
+    <h1>{% translate "Fuel Events" %}</h1>
+    {% if not demo_mode %}<a class="button button-primary" href="{% url 'fuel_create' %}">{% translate "Add fuel event" %}</a>{% endif %}
+</header>
+<section class="panel">
+    <ul class="record-list">
+        {% for f in object_list %}
+            <li>
+                {{ f.time }} — {{ f.machine.name }} — {{ f.fuel_amount }} L
+            </li>
+        {% empty %}
+            <li>{% translate "No fuel events" %}</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

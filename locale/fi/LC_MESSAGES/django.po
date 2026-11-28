@@ -1,0 +1,296 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Kuivuri\n"
+"Language: fi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Add field"
+msgstr "Lisää pelto"
+
+msgid "Add fuel event"
+msgstr "Lisää tankkaus"
+
+msgid "Add harvest event"
+msgstr "Lisää satotieto"
+
+msgid "Add input event"
+msgstr "Lisää panoskirjaus"
+
+msgid "Add machine"
+msgstr "Lisää kone"
+
+msgid "Add record"
+msgstr "Lisää kirjaus"
+
+msgid "Add work event"
+msgstr "Lisää työvaihe"
+
+msgid "Amount"
+msgstr "Määrä"
+
+msgid "Area (ha)"
+msgstr "Pinta-ala (ha)"
+
+msgid "Demo mode · Sample data · Read-only"
+msgstr "Demotila · Esimerkkitiedot · Vain luku"
+
+msgid "Dryer Status"
+msgstr "Kuivurin tila"
+
+msgid "Engine Hours by Machine"
+msgstr "Käyttötunnit koneittain"
+
+msgid "Engine hours"
+msgstr "Käyttötunnit"
+
+msgid "Estimated fuel consumption"
+msgstr "Arvioitu polttoaineen kulutus"
+
+msgid "Farm Dashboard"
+msgstr "Tilan yleiskatsaus"
+
+msgid "Fertilizer"
+msgstr "Lannoite"
+
+msgid "Fertilizer amount"
+msgstr "Lannoitemäärä"
+
+msgid "Fertilizing"
+msgstr "Lannoitus"
+
+msgid "Field"
+msgstr "Pelto"
+
+msgid "Fields"
+msgstr "Pellot"
+
+msgid "Fuel"
+msgstr "Polttoaine"
+
+msgid "Fuel Events"
+msgstr "Tankkaukset"
+
+msgid "Fuel amount (L)"
+msgstr "Polttoainemäärä (l)"
+
+msgid "Fuel by Machine"
+msgstr "Polttoainemäärät koneittain"
+
+msgid "Fuel consumption"
+msgstr "Polttoaineen kulutus"
+
+msgid "Grain Dryer"
+msgstr "Viljankuivuri"
+
+msgid "Grain moisture (%)"
+msgstr "Viljan kosteus (%)"
+
+msgid "Grain test weight (kg/hl)"
+msgstr "Hehtolitrapaino (kg/hl)"
+
+msgid "Grain volume (m³)"
+msgstr "Viljan tilavuus (m³)"
+
+msgid "Harvest"
+msgstr "Sadonkorjuu"
+
+msgid "Harvest Events"
+msgstr "Satokirjaukset"
+
+msgid "Harvesting"
+msgstr "Sadonkorjuu"
+
+msgid "History"
+msgstr "Mittaushistoria"
+
+msgid "Humidity"
+msgstr "Kosteus"
+
+msgid "Input"
+msgstr "Tuotantopanokset"
+
+msgid "Input Events"
+msgstr "Panoskirjaukset"
+
+msgid "Language"
+msgstr "Kieli"
+
+msgid "Latest sensor readings"
+msgstr "Anturien viimeisimmät lukemat"
+
+msgid "Latest temperatures"
+msgstr "Viimeisimmät lämpötilat"
+
+msgid "Machine"
+msgstr "Kone"
+
+msgid "Machines"
+msgstr "Koneet"
+
+msgid "Main navigation"
+msgstr "Päävalikko"
+
+msgid "Moisture"
+msgstr "Kosteus"
+
+msgid "Name"
+msgstr "Nimi"
+
+msgid "No data"
+msgstr "Ei tietoja"
+
+msgid "No field yield data"
+msgstr "Ei peltokohtaisia satotietoja"
+
+msgid "No fields"
+msgstr "Ei peltoja"
+
+msgid "No fuel entries yet."
+msgstr "Ei vielä tankkauskirjauksia."
+
+msgid "No fuel events"
+msgstr "Ei tankkauskirjauksia"
+
+msgid "No harvest entries yet."
+msgstr "Ei vielä satokirjauksia."
+
+msgid "No harvest events"
+msgstr "Ei satokirjauksia"
+
+msgid "No input entries yet."
+msgstr "Ei vielä panoskirjauksia."
+
+msgid "No input events"
+msgstr "Ei panoskirjauksia"
+
+msgid "No machine engine hour data"
+msgstr "Ei koneiden käyttötuntitietoja"
+
+msgid "No machines"
+msgstr "Ei koneita"
+
+msgid "No sensor readings yet."
+msgstr "Ei vielä anturilukemia."
+
+msgid "No work entries yet."
+msgstr "Ei vielä työkirjauksia."
+
+msgid "No work events"
+msgstr "Ei työkirjauksia"
+
+msgid "Overall"
+msgstr "Yhteenveto"
+
+msgid "Per Field Yields"
+msgstr "Sadot pelloittain"
+
+msgid "Plowing"
+msgstr "Kyntö"
+
+msgid "Reading type"
+msgstr "Mittaustyyppi"
+
+msgid "Save"
+msgstr "Tallenna"
+
+msgid "Save Fuel"
+msgstr "Tallenna tankkaus"
+
+msgid "Save Harvest"
+msgstr "Tallenna satotieto"
+
+msgid "Save Input"
+msgstr "Tallenna panoskirjaus"
+
+msgid "Save Work"
+msgstr "Tallenna työkirjaus"
+
+msgid "Seed"
+msgstr "Siemen"
+
+msgid "Seed amount"
+msgstr "Siemenmäärä"
+
+msgid "Seeding"
+msgstr "Kylvö"
+
+msgid "Sensor history chart"
+msgstr "Anturilukemien kuvaaja"
+
+msgid "Show"
+msgstr "Näytä"
+
+msgid "Starter"
+msgstr "Starttilannoite"
+
+msgid "Starter amount"
+msgstr "Starttilannoitteen määrä"
+
+msgid "Statistics"
+msgstr "Tilastot"
+
+msgid "Tank capacity (L)"
+msgstr "Säiliön tilavuus (l)"
+
+msgid "Task type"
+msgstr "Työlaji"
+
+msgid "Temperature"
+msgstr "Lämpötila"
+
+msgid "Test weight"
+msgstr "Hehtolitrapaino"
+
+msgid "Time"
+msgstr "Ajankohta"
+
+msgid "Time range"
+msgstr "Aikaväli"
+
+msgid "Total engine hours"
+msgstr "Käyttötunnit yhteensä"
+
+msgid "Total fertilizer"
+msgstr "Lannoitetta yhteensä"
+
+msgid "Total fuel events"
+msgstr "Tankkauksia yhteensä"
+
+msgid "Total fuel used"
+msgstr "Polttoainetta yhteensä"
+
+msgid "Total harvest"
+msgstr "Sato yhteensä"
+
+msgid "Total seed"
+msgstr "Siementä yhteensä"
+
+msgid "Work"
+msgstr "Peltotyöt"
+
+msgid "Work Events"
+msgstr "Työkirjaukset"
+
+msgid "Year"
+msgstr "Vuosi"
+
+msgid "Skip to content"
+msgstr "Siirry sisältöön"
+
+msgid "Overview"
+msgstr "Yleiskatsaus"
+
+msgid "Vehicles"
+msgstr "Ajoneuvot"
+
+msgid "Add vehicle"
+msgstr "Lisää ajoneuvo"
+
+msgid "View records"
+msgstr "Näytä kirjaukset"
+
+msgid "Cancel"
+msgstr "Peruuta"

@@ -1,25 +1,21 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Fields</title>
-</head>
-<body>
+{% extends "base.html" %}
+{% load i18n %}
 
-<h2>Fields</h2>
-
-<a href="/fields/new/">Add Field</a>
-
-<ul>
-    {% for f in object_list %}
-        <li>
-            {{ f.name }} — {{ f.area_ha }} ha
-        </li>
-    {% empty %}
-        <li>No fields</li>
-    {% endfor %}
-</ul>
-
-<a href="/">Home</a>
-
-</body>
-</html>
+{% block title %}{% translate "Fields" %}{% endblock %}
+{% block content %}
+<header class="page-heading">
+    <h1>{% translate "Fields" %}</h1>
+    {% if not demo_mode %}<a class="button button-primary" href="{% url 'field_create' %}">{% translate "Add field" %}</a>{% endif %}
+</header>
+<section class="panel">
+    <ul class="record-list">
+        {% for f in object_list %}
+            <li>
+                {{ f.name }} — {{ f.area_ha }} ha
+            </li>
+        {% empty %}
+            <li>{% translate "No fields" %}</li>
+        {% endfor %}
+    </ul>
+</section>
+{% endblock %}

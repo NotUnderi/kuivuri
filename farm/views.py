@@ -7,6 +7,7 @@ from django.views.generic import CreateView, ListView
 from django.db.models import Sum, F, FloatField, ExpressionWrapper, Value
 from django.db.models.functions import Coalesce
 from django.utils import timezone
+from django.utils.translation import gettext_lazy as _
 
 
 from .models import Machine, Field, FuelEvent, WorkEvent, InputEvent, HarvestEvent
@@ -17,13 +18,14 @@ from .forms import (
 
 
 def home(request):
-    selected_year = request.GET.get('year')
+    current_year = timezone.now().year
     try:
-        selected_year = str(int(selected_year))
+        year = int(request.GET.get('year', current_year))
+        if not 1 <= year <= 9999:
+            year = current_year
     except (TypeError, ValueError):
-        selected_year = str(timezone.now().year)
+        year = current_year
 
-    year = int(selected_year)
     fuel_qs = FuelEvent.objects.filter(time__year=year)
     work_qs = WorkEvent.objects.filter(time__year=year)
     input_qs = InputEvent.objects.filter(time__year=year)
@@ -82,12 +84,15 @@ def home(request):
     )
 
     context = {
-        'selected_year': selected_year,
-        'fuel_form': FuelEventForm(initial={'fuel_amount': initial_fuel}) if initial_fuel is not None else FuelEventForm(),
-        'work_form': WorkEventForm(),
-        'input_form': InputEventForm(),
-        'harvest_form': HarvestEventForm(),
-        'machines': machines,
+        'selected_year': year,
+        'years': sorted(set(range(2022, current_year + 1)) | {year}),
+        'fuel_form': FuelEventForm(
+            auto_id='fuel_%s', initial={'fuel_amount': initial_fuel} if initial_fuel is not None else None,
+        ),
+        'work_form': WorkEventForm(auto_id='work_%s'),
+        'input_form': InputEventForm(auto_id='input_%s'),
+        'harvest_form': HarvestEventForm(auto_id='harvest_%s'),
+        'machine_tanks': dict(machines.values_list('pk', 'tank_size')),
 
         'fuel_events': fuel_events,
         'work_events': work_events,
@@ -120,6 +125,7 @@ class MachineCreateView(CreateView):
     form_class = MachineForm
     success_url = reverse_lazy('machine_list')
     template_name = "form.html"
+    extra_context = {'page_title': _('Add vehicle'), 'back_url': success_url}
 
 
 

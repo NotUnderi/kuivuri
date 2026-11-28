@@ -1,152 +1,134 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Farm Dashboard</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-</head>
+{% extends "base.html" %}
+{% load i18n l10n %}
 
-<body class="p-4">
-
-<div class="container">
-
-    <div class="d-flex align-items-center mb-4">
-        <h2 class="me-4 mb-0">Farm Dashboard</h2>
-        <form class="d-flex align-items-center" method="get">
-            <label for="yearSelect" class="me-2 mb-0">Year</label>
-            <select id="yearSelect" name="year" class="form-select form-select-sm me-2">
-                <option value="2022"{% if selected_year == '2022' %} selected{% endif %}>2022</option>
-                <option value="2023"{% if selected_year == '2023' %} selected{% endif %}>2023</option>
-                <option value="2024"{% if selected_year == '2024' %} selected{% endif %}>2024</option>
-                <option value="2025"{% if selected_year == '2025' %} selected{% endif %}>2025</option>
-                <option value="2026"{% if selected_year == '2026' %} selected{% endif %}>2026</option>
+{% block title %}{% translate "Farm Dashboard" %}{% endblock %}
+{% block content %}
+<header class="hero">
+    <div class="page-heading">
+        <h1>{% translate "Farm Dashboard" %}</h1>
+        <form class="inline-form" method="get">
+            <label for="yearSelect">{% translate "Year" %}</label>
+            <select id="yearSelect" name="year">
+                {% for year in years %}
+                    <option value="{{ year|unlocalize }}"{% if selected_year == year %} selected{% endif %}>{{ year|unlocalize }}</option>
+                {% endfor %}
             </select>
-            <button class="btn btn-secondary btn-sm" type="submit">Show</button>
+            <button class="button" type="submit">{% translate "Show" %}</button>
         </form>
     </div>
 
-    <!-- Tabs -->
-    <ul class="nav nav-tabs" role="tablist">
+    {% if not demo_mode %}
+        <div class="actions">
+            <a class="button button-primary" href="{% url 'machine_create' %}">{% translate "Add vehicle" %}</a>
+        </div>
+    {% endif %}
+</header>
 
-        <li class="nav-item">
-            <button class="nav-link active" data-bs-toggle="tab" data-bs-target="#fuel">
-                Fuel
-            </button>
-        </li>
+<dl class="metrics">
+    <div class="metric"><dt>{% translate "Total fuel used" %}</dt><dd>{{ total_fuel|floatformat:"-2" }} <small>L</small></dd></div>
+    <div class="metric"><dt>{% translate "Total engine hours" %}</dt><dd>{{ total_engine_hours|floatformat:"-2" }} <small>h</small></dd></div>
+    <div class="metric"><dt>{% translate "Total harvest" %}</dt><dd>{{ total_harvest|floatformat:"-2" }} <small>t</small></dd></div>
+    <div class="metric"><dt>{% translate "Fuel consumption" %}</dt><dd>{{ fuel_per_hour|floatformat:"-2" }} <small>L/h</small></dd></div>
+</dl>
 
-        <li class="nav-item">
-            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#work">
-                Work
-            </button>
-        </li>
+<div class="split">
 
-        <li class="nav-item">
-            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#input">
-                Input
-            </button>
-        </li>
+        <section class="panel activity">
 
-        <li class="nav-item">
-            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#harvest">
-                Harvest
-            </button>
-        </li>
+            <div class="section-heading"><h2>{% translate "Fuel" %}</h2><a href="{% url 'fuel_list' %}">{% translate "View records" %}</a></div>
 
-        <li class="nav-item">
-            <button class="nav-link" data-bs-toggle="tab" data-bs-target="#stats">
-                Statistics
-            </button>
-        </li>
-
-        <li class="nav-item">
-            <a class="nav-link" href="/temps/">
-                Grain Dryer
-            </a>
-        </li>
-
-    </ul>
-
-    <div class="tab-content mt-3">
-
-        <!-- FUEL -->
-        <div class="tab-pane fade show active" id="fuel">
-
-            <h4>Fuel</h4>
-
-            <form method="post" action="/fuel/new/" class="mb-3" id="fuelForm">
+            {% if not demo_mode %}
+            <details>
+                <summary class="button">{% translate "Add record" %}</summary>
+                <form method="post" action="{% url 'fuel_create' %}" class="form-grid" id="fuelForm">
                 {% csrf_token %}
                 {{ fuel_form.as_p }}
-                <button class="btn btn-primary">Save Fuel</button>
+                <button class="button button-primary">{% translate "Save Fuel" %}</button>
             </form>
+            </details>
+            {% endif %}
 
-            <ul>
+            <ul class="record-list">
                 {% for f in fuel_events %}
                     <li>{{ f.time }} — {{ f.machine.name }} — {{ f.fuel_amount }} L</li>
                 {% empty %}
-                    <li>No fuel entries yet.</li>
+                    <li>{% translate "No fuel entries yet." %}</li>
                 {% endfor %}
             </ul>
 
-        </div>
+        </section>
 
-        <!-- WORK -->
-        <div class="tab-pane fade" id="work">
+        <section class="panel activity">
 
-            <h4>Work</h4>
+            <div class="section-heading"><h2>{% translate "Work" %}</h2><a href="{% url 'work_list' %}">{% translate "View records" %}</a></div>
 
-            <form method="post" action="/work/new/" class="mb-3">
+            {% if not demo_mode %}
+            <details>
+                <summary class="button">{% translate "Add record" %}</summary>
+                <form method="post" action="{% url 'work_create' %}" class="form-grid">
                 {% csrf_token %}
                 {{ work_form.as_p }}
-                <button class="btn btn-primary">Save Work</button>
+                <button class="button button-primary">{% translate "Save Work" %}</button>
             </form>
+            </details>
+            {% endif %}
 
-            <ul>
+            <ul class="record-list">
                 {% for w in work_events %}
-                    <li>{{ w.time }} — {{ w.machine.name }} — {{ w.field.name }} — {{ w.task_type }} — {{ w.engine_hours }} h</li>
+                    <li>{{ w.time }} — {{ w.machine.name }} — {{ w.field.name }} — {{ w.get_task_type_display }} — {{ w.engine_hours }} h</li>
                 {% empty %}
-                    <li>No work entries yet.</li>
+                    <li>{% translate "No work entries yet." %}</li>
                 {% endfor %}
             </ul>
 
-        </div>
+        </section>
 
-        <!-- INPUT -->
-        <div class="tab-pane fade" id="input">
+        <section class="panel activity">
 
-            <h4>Input</h4>
+            <div class="section-heading"><h2>{% translate "Input" %}</h2><a href="{% url 'input_list' %}">{% translate "View records" %}</a></div>
 
-            <form method="post" action="/input/new/" class="mb-3">
+            {% if not demo_mode %}
+            <details>
+                <summary class="button">{% translate "Add record" %}</summary>
+                <form method="post" action="{% url 'input_create' %}" class="form-grid">
                 {% csrf_token %}
                 {{ input_form.as_p }}
-                <button class="btn btn-primary">Save Input</button>
+                <button class="button button-primary">{% translate "Save Input" %}</button>
             </form>
+            </details>
+            {% endif %}
 
-            <ul>
+            <ul class="record-list">
                 {% for i in input_events %}
                     <li>
                         {{ i.time }} — {{ i.field.name }}
-                        | Seed: {{ i.seed_amount }}
-                        | Fert: {{ i.fertilizer_amount }}
-                        | Starter: {{ i.starter_amount }}
+                        | {% translate "Seed" %}: {{ i.seed_amount }}
+                        | {% translate "Fertilizer" %}: {{ i.fertilizer_amount }}
+                        | {% translate "Starter" %}: {{ i.starter_amount }}
                     </li>
                 {% empty %}
-                    <li>No input entries yet.</li>
+                    <li>{% translate "No input entries yet." %}</li>
                 {% endfor %}
             </ul>
 
-        </div>
+        </section>
 
-        <!-- HARVEST -->
-        <div class="tab-pane fade" id="harvest">
+        <section class="panel activity">
 
-            <h4>Harvest</h4>
+            <div class="section-heading"><h2>{% translate "Harvest" %}</h2><a href="{% url 'harvest_list' %}">{% translate "View records" %}</a></div>
 
-            <form method="post" action="/harvest/new/" class="mb-3">
+            {% if not demo_mode %}
+            <details>
+                <summary class="button">{% translate "Add record" %}</summary>
+                <form method="post" action="{% url 'harvest_create' %}" class="form-grid">
                 {% csrf_token %}
                 {{ harvest_form.as_p }}
-                <button class="btn btn-primary">Save Harvest</button>
+                <button class="button button-primary">{% translate "Save Harvest" %}</button>
             </form>
+            </details>
+            {% endif %}
 
-            <ul>
+            <ul class="record-list">
                 {% for h in harvest_events %}
                     <li>
                         {{ h.time }} — {{ h.field.name }}
@@ -155,97 +137,90 @@
                         | {{ h.event_tons|floatformat:2 }} t
                     </li>
                 {% empty %}
-                    <li>No harvest entries yet.</li>
+                    <li>{% translate "No harvest entries yet." %}</li>
                 {% endfor %}
             </ul>
 
-        </div>
+        </section>
+</div>
 
-            <!-- STATISTICS -->
-        <div class="tab-pane fade" id="stats">
+<h2>{% translate "Statistics" %}</h2>
+<div class="split">
+        <section class="panel">
+            <h3>{% translate "Overall" %}</h3>
 
-        <h4>Statistics</h4>
-
-        <div class="card p-3 mb-3">
-
-            <h5>Overall</h5>
-
-            <ul>
-                <li>Total fuel used: {{ total_fuel }} L</li>
-                <li>Total engine hours: {{ total_engine_hours }} h</li>
-                <li>Fuel consumption: {{ fuel_per_hour|floatformat:2 }} L/h</li>
-                <li>Total harvest: {{ total_harvest|floatformat:2 }} t</li>
-                <li>Total fertilizer: {{ total_fertilizer }} kg</li>
-                <li>Total seed: {{ total_seed }} kg</li>
-                <li>Total fuel events: {{ fuel_event_count }}</li>
+            <ul class="record-list">
+                <li>{% translate "Total fertilizer" %}: {{ total_fertilizer }} kg</li>
+                <li>{% translate "Total seed" %}: {{ total_seed }} kg</li>
+                <li>{% translate "Total fuel events" %}: {{ fuel_event_count }}</li>
             </ul>
 
-        </div>
+        </section>
 
-        <div class="card p-3 mb-3">
+        <section class="panel">
 
-            <h5>Per Field Yields</h5>
+            <h3>{% translate "Per Field Yields" %}</h3>
 
-            <ul>
+            <ul class="record-list">
                 {% for field in field_yields %}
                     <li>
-                        {{ field.name }} — {{ field.total_tons|floatformat:2 }} t total — {{ field.yield_t_per_ha|floatformat:2 }} t/ha
+                        {{ field.name }} — {{ field.total_tons|floatformat:2 }} t — {{ field.yield_t_per_ha|floatformat:2 }} t/ha
                     </li>
                 {% empty %}
-                    <li>No field yield data</li>
+                    <li>{% translate "No field yield data" %}</li>
                 {% endfor %}
             </ul>
 
-        </div>
+        </section>
 
-        <div class="card p-3 mb-3">
+        <section class="panel">
 
-            <h5>Machine Fuel Usage Hours</h5>
+            <h3>{% translate "Engine Hours by Machine" %}</h3>
 
-            <ul>
+            <ul class="record-list">
                 {% for machine in machine_fuel_hours %}
                     <li>
                         {{ machine.machine__name }} — {{ machine.fuel_hours }} h
                     </li>
                 {% empty %}
-                    <li>No machine fuel hour data</li>
+                    <li>{% translate "No machine engine hour data" %}</li>
                 {% endfor %}
             </ul>
 
-        </div>
+        </section>
 
-        <div class="card p-3">
+        <section class="panel">
 
-            <h5>Fuel by Machine</h5>
+            <h3>{% translate "Fuel by Machine" %}</h3>
 
-            <ul>
+            <ul class="record-list">
                 {% for m in fuel_by_machine %}
                     <li>
                         {{ m.machine__name }} — {{ m.total }} L
                     </li>
                 {% empty %}
-                    <li>No data</li>
+                    <li>{% translate "No data" %}</li>
                 {% endfor %}
             </ul>
 
-        </div>
-
-        </div>
-
-    </div>
-
+        </section>
 </div>
 
+{% endblock %}
+
+{% block scripts %}
+{% if not demo_mode %}
+{{ machine_tanks|json_script:"machine-tanks" }}
 <script>
     document.addEventListener('DOMContentLoaded', function () {
-        const machineTanks = {
-            {% for machine in machines %}
-                "{{ machine.id }}": {{ machine.tank_size }}{% if not forloop.last %},{% endif %}
-            {% endfor %}
-        };
-
         const fuelForm = document.getElementById('fuelForm');
         if (!fuelForm) return;
+
+        const machineTanks = JSON.parse(document.getElementById('machine-tanks').textContent);
+        const quantityFormat = new Intl.NumberFormat(document.documentElement.lang, {
+            useGrouping: false,
+            maximumSignificantDigits: 21,
+        });
 
         const machineSelect = fuelForm.querySelector('select[name="machine"]');
         const fuelAmountInput = fuelForm.querySelector('input[name="fuel_amount"]');
@@ -254,7 +229,7 @@
             if (!machineSelect || !fuelAmountInput) return;
             const selected = machineSelect.value;
             if (selected && machineTanks[selected] !== undefined) {
-                fuelAmountInput.value = machineTanks[selected];
+                fuelAmountInput.value = quantityFormat.format(machineTanks[selected]);
             }
         }
 
@@ -264,8 +239,6 @@
         }
     });
 </script>
+{% endif %}
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-
-</body>
-</html>
+{% endblock %}

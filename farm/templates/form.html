@@ -1,7 +1,23 @@
-<h1>Form</h1>
+{% extends "base.html" %}
+{% load i18n %}
 
-<form method="post">
-    {% csrf_token %}
-    {{ form.as_p }}
-    <button type="submit">Save</button>
-</form>
+{% block title %}{% if page_title %}{{ page_title }}{% else %}{% translate "Add record" %}{% endif %}{% endblock %}
+{% block content %}
+<header class="page-heading">
+    <h1>{% if page_title %}{{ page_title }}{% else %}{% translate "Add record" %}{% endif %}</h1>
+</header>
+<section class="panel form-panel">
+    <form method="post" class="form-grid">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <div class="actions">
+            <button class="button button-primary" type="submit">{% translate "Save" %}</button>
+            {% if back_url %}
+                <a class="button" href="{{ back_url }}">{% translate "Cancel" %}</a>
+            {% else %}
+                <a class="button" href="{% url 'home' %}">{% translate "Cancel" %}</a>
+            {% endif %}
+        </div>
+    </form>
+</section>
+{% endblock %}

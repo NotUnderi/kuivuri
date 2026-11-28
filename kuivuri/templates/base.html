@@ -1,0 +1,43 @@
+{% load i18n static %}
+{% get_current_language as current_language %}
+<!DOCTYPE html>
+<html lang="{{ current_language }}">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Kuivuri{% endblock %}</title>
+    <link href="{% static 'farm/workspace.css' %}" rel="stylesheet">
+    {% block head %}{% endblock %}
+</head>
+<body class="{% block body_class %}{% endblock %}">
+{% block site_header %}
+    <a class="skip-link" href="#main-content">{% translate "Skip to content" %}</a>
+    <header class="site-header">
+        <a class="brand" href="{% url 'home' %}"><span aria-hidden="true">K</span>Kuivuri</a>
+        <nav class="site-nav" aria-label="{% translate 'Main navigation' %}">
+            <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>{% translate "Overview" %}</a>
+            <a href="{% url 'index' %}" {% if request.resolver_match.url_name == 'index' %}aria-current="page"{% endif %}>{% translate "Grain Dryer" %}</a>
+            <a href="{% url 'machine_list' %}" {% if request.resolver_match.url_name == 'machine_list' %}aria-current="page"{% endif %}>{% translate "Vehicles" %}</a>
+            <a href="{% url 'field_list' %}" {% if request.resolver_match.url_name == 'field_list' %}aria-current="page"{% endif %}>{% translate "Fields" %}</a>
+        </nav>
+        <form class="language-switch" action="{% url 'set_language' %}" method="post"
+              aria-label="{% translate 'Language' %}">
+            {% csrf_token %}
+            <input type="hidden" name="next" value="{{ request.get_full_path }}">
+            <button name="language" value="en" lang="en" aria-label="English"
+                    aria-pressed="{% if current_language == 'en' %}true{% else %}false{% endif %}">EN</button>
+            <button name="language" value="fi" lang="fi" aria-label="Suomi"
+                    aria-pressed="{% if current_language == 'fi' %}true{% else %}false{% endif %}">FI</button>
+        </form>
+    </header>
+{% endblock %}
+<main id="main-content" class="workspace">
+    {% block notices %}
+        {% if demo_mode %}<p class="notice">{% translate "Demo mode · Sample data · Read-only" %}</p>{% endif %}
+        {% for message in messages %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+    {% endblock %}
+    {% block content %}{% endblock %}
+</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>

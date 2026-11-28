@@ -8,6 +8,7 @@ from django.db.models import F, Window
 from django.db.models.functions import RowNumber
 from django.http import JsonResponse
 from django.shortcuts import render
+from django.utils.translation import gettext as _
 from django.views.decorators.csrf import csrf_exempt
 from django.views.generic import TemplateView
 
@@ -197,17 +198,17 @@ def line_chart_json(request):
     for source, records in source_data.items():        
         if data_type == 'humidity':
             key = 'humidity'
-            label_suffix = ' (Kosteus)'
+            label_suffix = _('Humidity')
         else:
             key = 'temp'
-            label_suffix = ' (Lämpötila)'
+            label_suffix = _('Temperature')
         values = [r[key] for r in records]
 
         if not data['labels']:
             data['labels'] = [r['time'].isoformat() for r in records]
         
         dataset = {
-            'label': source + label_suffix,
+            'label': f'{source} ({label_suffix})',
             'data': values,
             'borderColor': source_colors[source],
             'fill': False,
