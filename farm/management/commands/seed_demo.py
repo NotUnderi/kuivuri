@@ -65,17 +65,13 @@ class Command(BaseCommand):
 
         readings = []
         sources = {'DR-01': (43, 32), 'DR-02': (12, 65)}
-        ambient_temperatures = {}
         for source, (temperature, humidity) in sources.items():
             for minutes in range(0, 481, 5):
                 cycle = sin(minutes / 29)
-                reading = Temperature(
+                readings.append(Temperature(
                     source=source, time=now - timedelta(minutes=minutes),
                     temp=round(temperature + cycle * 2.5, 1), humidity=round(humidity - cycle * 4, 1),
-                )
-                readings.append(reading)
-                if source == 'DR-02':
-                    ambient_temperatures[minutes] = reading.temp
+                ))
         Temperature.objects.filter(source__in=sources).delete()
         Temperature.objects.bulk_create(readings)
 
@@ -84,14 +80,16 @@ class Command(BaseCommand):
             ('B-102', 285, 110, 21.4, 13.6),
             ('B-103', 85, None, 19.8, None),
         ]:
-            DryingEvent.objects.update_or_create(dryer_source='DR-01', grain=batch, defaults={
+            event, _ = DryingEvent.objects.update_or_create(dryer_source='DR-01', grain=batch, defaults={
                 'start_time': now - timedelta(minutes=start),
                 'end_time': now - timedelta(minutes=end) if end is not None else None,
-                'ambient_temp_start': ambient_temperatures[start],
-                'ambient_temp_end': ambient_temperatures.get(end),
+                'ambient_sensor_source': 'DR-02',
+                'ambient_temp_end': None,
                 'grain_moisture_start': initial_moisture,
                 'grain_moisture_end': final_moisture,
             })
+            event.refresh_ambient_temperatures()
+            event.save(update_fields=['ambient_temp_start', 'ambient_temp_end'])
 
         meter_source = 'DR-01'
         latest_timestamp = int(now.timestamp())

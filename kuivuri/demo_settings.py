@@ -6,6 +6,7 @@ from .settings import *
 
 
 DEMO_MODE = True
+DRYER_AMBIENT_SENSOR_SOURCE = 'DR-02'
 ROOT_URLCONF = 'kuivuri.demo_urls'
 DEBUG = os.environ.get('KUIVURI_DEMO_DEBUG') == '1'
 ALLOWED_HOSTS = os.environ.get('KUIVURI_DEMO_HOSTS', 'localhost,127.0.0.1').split(',')

@@ -14,7 +14,7 @@ python manage.py seed_demo --settings=kuivuri.demo_settings
 python manage.py runserver 127.0.0.1:8000 --insecure --settings=kuivuri.demo_settings
 ```
 
-Open `http://127.0.0.1:8000/`. Use **Grain Dryer** for recent sensor readings and a sample estimate of **30 l/hour** for meter **DR-01** in the History chart. Open **Drying Events** from that page to see two completed batches and one in progress. Their ambient temperatures come from the sample **DR-02** readings at the event boundaries. The event log and its [JSON endpoints](REST_API.md#drying-events) are read-only in demo mode. Use **Inventory** for sample stock balances. The demo requires no hardware or device API secret.
+Open `http://127.0.0.1:8000/`. Use **Grain Dryer** for recent sensor readings and a sample estimate of **30 l/hour** for meter **DR-01** in the History chart. Open **Drying Events** from that page to see two completed batches and one in progress. Their ambient temperatures are derived from the **DR-02** outdoor sensor samples, which are spaced five minutes apart. Grain moisture values represent manual measurements in the sample batches. The event log and its [JSON endpoints](REST_API.md#drying-events) are read-only in demo mode. Use **Inventory** for sample stock balances. The demo requires no hardware or device API secret.
 
 ## Refresh and host
 

@@ -66,6 +66,7 @@ class DemoTests(TestCase):
         events = self.client.get(list_url).json()['results']
         self.assertEqual(len(events), 3)
         self.assertIsNone(events[0]['end_time'])
+        self.assertEqual(events[0]['ambient_sensor_source'], 'DR-02')
         self.assertGreater(events[1]['duration_seconds'], 0)
         self.assertEqual(self.client.post(list_url, {}, content_type='application/json').status_code, 405)
         detail_url = reverse('drying_event_api', args=[events[0]['id']])
