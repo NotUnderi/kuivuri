@@ -11,3 +11,14 @@ class Temperature(models.Model):
     def __str__(self):
         return f"{self.source} - {self.temp}°C, {self.humidity}% at {self.time}"
 
+
+class FuelReport(models.Model):
+    source = models.CharField(max_length=100)
+    timestamp = models.PositiveBigIntegerField(db_index=True)
+    pulse_count = models.PositiveBigIntegerField()
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['source', 'timestamp'], name='unique_fuel_report_timestamp'),
+        ]
+
