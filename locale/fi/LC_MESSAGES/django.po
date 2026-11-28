@@ -477,3 +477,12 @@ msgstr "Edellinen sivu"
 
 msgid "Start time"
 msgstr "Aloitusaika"
+
+msgid "Outdoor sensor"
+msgstr "Ulkoanturi"
+
+msgid "Outdoor sensor identifier"
+msgstr "Ulkoanturin tunnus"
+
+msgid "Leave blank to use the configured outdoor sensor."
+msgstr "Jätä tyhjäksi, jos haluat käyttää asetuksissa määritettyä ulkoanturia."

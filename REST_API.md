@@ -197,11 +197,11 @@ Send an `application/json` object to create or replace an event in normal mode. 
 | `start_time` | Required local start time, such as `2026-09-10T08:15:00`. |
 | `end_time` | Optional local end time, later than the start. Omit it or use `null` while drying is in progress. |
 | `grain` | Optional grain name or batch identifier, up to 100 characters. |
-| `ambient_temp_start`, `ambient_temp_end` | Optional ambient temperatures in °C as JSON numbers. |
-| `grain_moisture_start`, `grain_moisture_end` | Optional grain moisture as JSON numbers from 0 to 100 percent. |
+| `ambient_sensor_source` | Optional outdoor sensor identifier as reported by the telemetry API. Defaults to `KUIVURI_AMBIENT_SENSOR_SOURCE` if configured. |
+| `grain_moisture_start`, `grain_moisture_end` | Optional manually measured grain moisture as JSON numbers from 0 to 100 percent. |
 | `notes` | Optional text. |
 
-Ending measurements require an end time. Responses include all input fields, the numeric `id`, and the calculated `duration_seconds`. Missing measurements and the duration of an open event are `null`. A successful POST returns HTTP 201 with the detail URL in the `Location` header. A PUT returns HTTP 200 and clears optional fields omitted from the request. Invalid input returns HTTP 400, and an unsupported content type returns HTTP 415.
+Final grain moisture requires an end time. Responses include all event fields, the numeric `id`, the calculated `duration_seconds`, and the read-only `ambient_temp_start` and `ambient_temp_end` temperatures in °C. On save, each ambient value comes from the most recent reading from the outdoor sensor at or before the boundary and no more than five minutes old. Missing measurements and the duration of an open event are `null`. A successful POST returns HTTP 201 with the detail URL in the `Location` header. A PUT returns HTTP 200 and uses the default or empty value for omitted optional inputs. Invalid input returns HTTP 400, and an unsupported content type returns HTTP 415.
 
 Writes use the same application access as the browser forms and require Django CSRF protection. With default settings, GET the collection first to obtain a `csrftoken` cookie, then return the cookie and send its value in the `X-CSRFToken` header. For example, this script starts a batch on a local instance.
 
@@ -213,7 +213,7 @@ curl -fsS -c "$cookie_jar" "$events_url" >/dev/null
 csrf_token=$(awk '$6 == "csrftoken" {print $7}' "$cookie_jar")
 curl -fsS -b "$cookie_jar" -H "X-CSRFToken: $csrf_token" \
   -H 'Content-Type: application/json' \
-  --data '{"dryer_source":"dryer-1","grain":"Barley","start_time":"2026-09-10T08:15:00","ambient_temp_start":12.5,"grain_moisture_start":19.8}' \
+  --data '{"dryer_source":"dryer-1","grain":"Barley","start_time":"2026-09-10T08:15:00","ambient_sensor_source":"outside-1","grain_moisture_start":19.8}' \
   "$events_url"
 rm -f "$cookie_jar"
 ```

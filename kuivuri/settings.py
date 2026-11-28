@@ -10,6 +10,7 @@ For the full list of settings and their values, see
 https://docs.djangoproject.com/en/4.2/ref/settings/
 """
 
+import os
 from pathlib import Path
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
@@ -113,6 +114,7 @@ LANGUAGE_CODE = 'en'
 LANGUAGES = [('en', 'English'), ('fi', 'Suomi')]
 LOCALE_PATHS = [BASE_DIR / 'locale']
 DEMO_MODE = False
+DRYER_AMBIENT_SENSOR_SOURCE = os.environ.get('KUIVURI_AMBIENT_SENSOR_SOURCE', '').strip()
 
 TIME_ZONE = 'Europe/Helsinki'
 

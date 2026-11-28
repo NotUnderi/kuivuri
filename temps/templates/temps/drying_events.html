@@ -18,6 +18,9 @@
             <div>
                 <h2>{{ event.dryer_source }}</h2>
                 {% if event.grain %}<p class="muted">{{ event.grain }}</p>{% endif %}
+                {% if event.ambient_sensor_source %}
+                    <p class="muted">{% translate "Outdoor sensor" %} {{ event.ambient_sensor_source }}</p>
+                {% endif %}
             </div>
             {% if not demo_mode %}
                 <a class="button" href="{% url 'drying_event_edit' event.pk %}">{% translate "Edit drying event" %}</a>

@@ -1,14 +1,14 @@
 import hashlib
 import hmac
 import time
-from datetime import datetime
+from datetime import datetime, timedelta
 from unittest.mock import patch
 
 from django.db import IntegrityError, transaction
-from django.test import Client, TestCase
+from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 
-from .models import DryingEvent, FuelReport
+from .models import DryingEvent, FuelReport, Temperature
 
 
 class FuelReportTests(TestCase):
@@ -71,17 +71,24 @@ class FuelReportTests(TestCase):
         self.assertEqual(self.post_report(0).status_code, 200)
 
 
+@override_settings(DRYER_AMBIENT_SENSOR_SOURCE='outside')
 class DryingEventTests(TestCase):
     def setUp(self):
         self.start = {
             'dryer_source': 'dryer-1',
             'grain': 'Barley',
             'start_time': '2026-09-10T08:15:30',
-            'ambient_temp_start': 0,
             'grain_moisture_start': 20.1,
         }
         self.list_url = reverse('drying_event_list')
         self.api_url = reverse('drying_events_api')
+        start = datetime.fromisoformat(self.start['start_time'])
+        Temperature.objects.bulk_create([
+            Temperature(source='outside', time=start - timedelta(minutes=5), temp=0, humidity=65),
+            Temperature(source='outside', time=start + timedelta(seconds=1), temp=6, humidity=66),
+            Temperature(source='dryer-1', time=start, temp=50, humidity=30),
+            Temperature(source='outside', time=datetime(2026, 9, 10, 11, 29, 30), temp=12.5, humidity=65),
+        ])
 
     def test_create_and_finish_event_in_html(self):
         self.assertContains(self.client.get(reverse('index')), self.list_url)
@@ -95,7 +102,7 @@ class DryingEventTests(TestCase):
         edit_url = reverse('drying_event_edit', args=[event.pk])
         self.assertContains(self.client.get(edit_url), 'value="2026-09-10T08:15:30"')
         response = self.client.post(edit_url, {
-            **self.start, 'end_time': '2026-09-10T11:30:30', 'ambient_temp_end': '12,5',
+            **self.start, 'end_time': '2026-09-10T11:30:30',
             'grain_moisture_end': '13,5', 'notes': 'Moved to storage',
         }, HTTP_ACCEPT_LANGUAGE='fi')
         self.assertRedirects(response, self.list_url)
@@ -119,6 +126,7 @@ class DryingEventTests(TestCase):
         detail_url = response['Location']
         created = response.json()
         self.assertEqual(created['ambient_temp_start'], 0)
+        self.assertEqual(created['ambient_sensor_source'], 'outside')
         self.assertIsNone(created['duration_seconds'])
         self.assertEqual(client.get(detail_url).json(), created)
         self.assertEqual(client.get(self.api_url).json()['results'], [created])
@@ -130,14 +138,15 @@ class DryingEventTests(TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertEqual(response.json()['duration_seconds'], 7200)
         self.assertEqual(response.json()['grain_moisture_end'], 12.5)
+        self.assertIsNone(response.json()['ambient_temp_end'])
         self.assertEqual(DryingEvent.objects.count(), 1)
         self.assertEqual(client.get(reverse('drying_event_api', args=[999])).status_code, 404)
 
     def test_api_rejects_invalid_times_and_measurements(self):
         for data, field in [
             ({'end_time': self.start['start_time']}, 'end_time'),
-            ({'ambient_temp_end': 5}, 'end_time'),
-            ({'ambient_temp_start': 10**400}, 'ambient_temp_start'),
+            ({'grain_moisture_end': 5}, 'end_time'),
+            ({'grain_moisture_start': 10**400}, 'grain_moisture_start'),
             ({'grain_moisture_start': 101}, 'grain_moisture_start'),
             ({'start_time': '2026-09-10T08:15:30Z'}, 'start_time'),
         ]:
@@ -146,6 +155,27 @@ class DryingEventTests(TestCase):
                 self.assertEqual(response.status_code, 400)
                 self.assertIn(field, response.json()['errors'])
         self.assertFalse(DryingEvent.objects.exists())
+
+    def test_ambient_reading_uses_selected_source_and_updates_when_time_changes(self):
+        data = {**self.start, 'ambient_sensor_source': 'another-outside'}
+        start = datetime.fromisoformat(self.start['start_time'])
+        Temperature.objects.create(
+            source='another-outside', time=start, temp=8, humidity=73,
+        )
+        response = self.client.post(self.api_url, data, content_type='application/json')
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.json()['ambient_temp_start'], 8)
+        detail_url = response['Location']
+        Temperature.objects.filter(source='another-outside').delete()
+        response = self.client.put(detail_url, {**data, 'notes': 'Corrected batch note'}, content_type='application/json')
+        self.assertEqual(response.json()['ambient_temp_start'], 8)
+        data['start_time'] = '2026-09-10T08:30:00'
+        response = self.client.put(detail_url, data, content_type='application/json')
+        self.assertIsNone(response.json()['ambient_temp_start'])
+        response = self.client.put(
+            detail_url, {**data, 'ambient_temp_start': 25}, content_type='application/json',
+        )
+        self.assertEqual(response.status_code, 400)
 
     def test_database_rejects_inconsistent_event(self):
         start = datetime(2026, 9, 10, 8, 15, 30)

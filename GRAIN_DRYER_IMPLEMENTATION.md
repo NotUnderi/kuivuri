@@ -4,9 +4,11 @@ The MCU counts pulses from an Aquametro CONTOIL VZO 4 RE 0.00125 fuel meter and 
 
 ## Record drying events
 
-Run `python manage.py migrate` to create the drying event table. Open **Grain Dryer → Drying Events → Add drying event** and enter the dryer identifier and local start time. You can also record the grain or batch name, outside air temperature in °C, grain moisture in percent, and any notes.
+Run `python manage.py migrate` to apply the drying event migrations. Set `KUIVURI_AMBIENT_SENSOR_SOURCE` in the environment that runs Django to the outdoor sensor's exact `source` identifier. Have the dryer submit its outdoor temperature to the existing sensor endpoint every five minutes. If dryers use different outdoor sensors, enter the appropriate source on each event.
 
-Leave the end time blank during drying. When the batch is complete, edit the event to enter the end time and any ending measurements. The log shows elapsed duration for completed events. Operators supply the event times and measurements manually. Exhaust temperature telemetry continues to appear in **History**. Integrations can read and manage the same records through the [drying events API](REST_API.md#drying-events).
+Open **Grain Dryer → Drying Events → Add drying event** and enter the dryer identifier and local start time. Measure grain moisture separately and enter the percentage for each batch. Leave the end time blank during drying. When the batch is complete, edit the event to enter the end time and the measured final grain moisture. The log shows elapsed duration for completed events. Operators record event start and end times manually. Exhaust temperature telemetry appears in **History**.
+
+When an event is saved, Kuivuri looks up and stores the latest outdoor reading at or before each boundary, up to five minutes old. If there is no matching reading, the temperature is blank. A stored temperature is kept if a later edit leaves the corresponding time and source intact and the reading is unavailable. [Drying events API](REST_API.md#drying-events)
 
 ## Count pulses
 

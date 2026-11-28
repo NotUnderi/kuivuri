@@ -45,6 +45,8 @@ def serialize_event(event):
         id=event.pk,
         start_time=event.start_time.isoformat(),
         end_time=event.end_time.isoformat() if event.end_time is not None else None,
+        ambient_temp_start=event.ambient_temp_start,
+        ambient_temp_end=event.ambient_temp_end,
         duration_seconds=event.duration_seconds,
     )
     return data
