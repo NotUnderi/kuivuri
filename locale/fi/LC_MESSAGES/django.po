@@ -408,3 +408,72 @@ msgstr "Ei vielä varastopaikkoja."
 
 msgid "Cancel"
 msgstr "Peruuta"
+
+msgid "Add drying event"
+msgstr "Lisää kuivauserä"
+
+msgid "Ambient temperature"
+msgstr "Ulkolämpötila"
+
+msgid "Ambient temperature at end (°C)"
+msgstr "Ulkolämpötila lopussa (°C)"
+
+msgid "Ambient temperature at start (°C)"
+msgstr "Ulkolämpötila alussa (°C)"
+
+msgid "Dryer identifier"
+msgstr "Kuivurin tunnus"
+
+msgid "Drying Events"
+msgstr "Kuivauserät"
+
+msgid "Duration"
+msgstr "Kesto"
+
+msgid "Edit drying event"
+msgstr "Muokkaa kuivauserää"
+
+msgid "End time"
+msgstr "Lopetusaika"
+
+msgid "End time must be after start time."
+msgstr "Lopetusajan on oltava aloitusajan jälkeen."
+
+msgid "Enter a local time without a UTC offset."
+msgstr "Anna paikallinen aika ilman UTC-aikaeroa."
+
+msgid "Enter an end time to record end measurements."
+msgstr "Anna lopetusaika, jotta voit kirjata loppumittaukset."
+
+msgid "Grain moisture"
+msgstr "Viljan kosteus"
+
+msgid "Grain moisture at end (%)"
+msgstr "Viljan kosteus lopussa (%)"
+
+msgid "Grain moisture at start (%)"
+msgstr "Viljan kosteus alussa (%)"
+
+msgid "Grain or batch"
+msgstr "Viljalaji tai erä"
+
+msgid "In progress"
+msgstr "Käynnissä"
+
+msgid "Leave blank while drying is in progress."
+msgstr "Jätä tyhjäksi, kun kuivaus on käynnissä."
+
+msgid "Next page"
+msgstr "Seuraava sivu"
+
+msgid "No drying events yet."
+msgstr "Kuivauseriä ei ole vielä kirjattu."
+
+msgid "Notes"
+msgstr "Muistiinpanot"
+
+msgid "Previous page"
+msgstr "Edellinen sivu"
+
+msgid "Start time"
+msgstr "Aloitusaika"

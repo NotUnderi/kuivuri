@@ -6,6 +6,9 @@
 <header class="hero">
     <h1>{% translate "Dryer Status" %}</h1>
     <p>{% translate "Latest sensor readings" %}</p>
+    <div class="actions">
+        <a class="button button-primary" href="{% url 'drying_event_list' %}">{% translate "Drying Events" %}</a>
+    </div>
 </header>
 <div class="metrics">
     {% for source, reading in latest_temps.items %}

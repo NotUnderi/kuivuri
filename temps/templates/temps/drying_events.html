@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Drying Events" %}{% endblock %}
+{% block content %}
+<header class="page-heading">
+    <h1>{% translate "Drying Events" %}</h1>
+    <div class="actions">
+        <a class="button" href="{% url 'index' %}">{% translate "Dryer Status" %}</a>
+        {% if not demo_mode %}
+            <a class="button button-primary" href="{% url 'drying_event_create' %}">{% translate "Add drying event" %}</a>
+        {% endif %}
+    </div>
+</header>
+{% for event in drying_events %}
+    <article class="panel drying-event">
+        <header class="section-heading">
+            <div>
+                <h2>{{ event.dryer_source }}</h2>
+                {% if event.grain %}<p class="muted">{{ event.grain }}</p>{% endif %}
+            </div>
+            {% if not demo_mode %}
+                <a class="button" href="{% url 'drying_event_edit' event.pk %}">{% translate "Edit drying event" %}</a>
+            {% endif %}
+        </header>
+        <div class="split">
+            <ul class="record-list">
+                <li>
+                    <strong>{% translate "Start time" %}</strong>
+                    <time datetime="{{ event.start_time|date:'c' }}">{{ event.start_time|date:"DATETIME_FORMAT" }}</time>
+                </li>
+                <li>
+                    <span>{% translate "Ambient temperature" %}</span>
+                    <span>{% if event.ambient_temp_start != None %}{{ event.ambient_temp_start|floatformat:"-2" }} °C{% else %}—{% endif %}</span>
+                </li>
+                <li>
+                    <span>{% translate "Grain moisture" %}</span>
+                    <span>{% if event.grain_moisture_start != None %}{{ event.grain_moisture_start|floatformat:"-2" }} %{% else %}—{% endif %}</span>
+                </li>
+            </ul>
+            <ul class="record-list">
+                <li>
+                    <strong>{% translate "End time" %}</strong>
+                    {% if event.end_time %}
+                        <time datetime="{{ event.end_time|date:'c' }}">{{ event.end_time|date:"DATETIME_FORMAT" }}</time>
+                    {% else %}
+                        <span>{% translate "In progress" %}</span>
+                    {% endif %}
+                </li>
+                <li>
+                    <span>{% translate "Ambient temperature" %}</span>
+                    <span>{% if event.ambient_temp_end != None %}{{ event.ambient_temp_end|floatformat:"-2" }} °C{% else %}—{% endif %}</span>
+                </li>
+                <li>
+                    <span>{% translate "Grain moisture" %}</span>
+                    <span>{% if event.grain_moisture_end != None %}{{ event.grain_moisture_end|floatformat:"-2" }} %{% else %}—{% endif %}</span>
+                </li>
+            </ul>
+        </div>
+        {% if event.end_time %}
+            <p><strong>{% translate "Duration" %}</strong> {{ event.start_time|timesince:event.end_time }}</p>
+        {% endif %}
+        {% if event.notes %}
+            <div>
+                <h3>{% translate "Notes" %}</h3>
+                <p>{{ event.notes|linebreaksbr }}</p>
+            </div>
+        {% endif %}
+    </article>
+{% empty %}
+    <p class="panel muted">{% translate "No drying events yet." %}</p>
+{% endfor %}
+{% if is_paginated %}
+    <nav class="actions" aria-label="{% translate 'Drying Events' %}">
+        {% if page_obj.has_previous %}
+            <a class="button" href="?page={{ page_obj.previous_page_number }}">{% translate "Previous page" %}</a>
+        {% endif %}
+        {% if page_obj.has_next %}
+            <a class="button" href="?page={{ page_obj.next_page_number }}">{% translate "Next page" %}</a>
+        {% endif %}
+    </nav>
+{% endif %}
+{% endblock %}

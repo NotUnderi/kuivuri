@@ -1,12 +1,14 @@
 import hashlib
 import hmac
 import time
+from datetime import datetime
 from unittest.mock import patch
 
-from django.test import TestCase
+from django.db import IntegrityError, transaction
+from django.test import Client, TestCase
 from django.urls import reverse
 
-from .models import FuelReport
+from .models import DryingEvent, FuelReport
 
 
 class FuelReportTests(TestCase):
@@ -67,3 +69,86 @@ class FuelReportTests(TestCase):
         self.assertEqual(self.post_report(0, age=121).status_code, 403)
         self.assertFalse(FuelReport.objects.exists())
         self.assertEqual(self.post_report(0).status_code, 200)
+
+
+class DryingEventTests(TestCase):
+    def setUp(self):
+        self.start = {
+            'dryer_source': 'dryer-1',
+            'grain': 'Barley',
+            'start_time': '2026-09-10T08:15:30',
+            'ambient_temp_start': 0,
+            'grain_moisture_start': 20.1,
+        }
+        self.list_url = reverse('drying_event_list')
+        self.api_url = reverse('drying_events_api')
+
+    def test_create_and_finish_event_in_html(self):
+        self.assertContains(self.client.get(reverse('index')), self.list_url)
+        self.assertContains(self.client.get(self.list_url), 'No drying events yet.')
+        response = self.client.post(reverse('drying_event_create'), self.start)
+        self.assertRedirects(response, self.list_url)
+        event = DryingEvent.objects.get()
+        self.assertIsNone(event.end_time)
+        self.assertContains(self.client.get(self.list_url), 'In progress')
+
+        edit_url = reverse('drying_event_edit', args=[event.pk])
+        self.assertContains(self.client.get(edit_url), 'value="2026-09-10T08:15:30"')
+        response = self.client.post(edit_url, {
+            **self.start, 'end_time': '2026-09-10T11:30:30', 'ambient_temp_end': '12,5',
+            'grain_moisture_end': '13,5', 'notes': 'Moved to storage',
+        }, HTTP_ACCEPT_LANGUAGE='fi')
+        self.assertRedirects(response, self.list_url)
+        event.refresh_from_db()
+        self.assertEqual(event.ambient_temp_end, 12.5)
+        self.assertEqual(event.grain_moisture_end, 13.5)
+        response = self.client.get(self.list_url)
+        self.assertContains(response, '0 °C')
+        self.assertContains(response, '12.50 °C')
+        self.assertContains(response, '3\u00a0hours, 15\u00a0minutes')
+        self.assertContains(response, 'Moved to storage')
+        self.assertNotContains(response, 'In progress')
+
+    def test_api_create_read_update_with_csrf(self):
+        client = Client(enforce_csrf_checks=True)
+        self.assertEqual(client.post(self.api_url, self.start, content_type='application/json').status_code, 403)
+        client.get(self.api_url)
+        csrf_header = {'HTTP_X_CSRFTOKEN': client.cookies['csrftoken'].value}
+        response = client.post(self.api_url, self.start, content_type='application/json', **csrf_header)
+        self.assertEqual(response.status_code, 201)
+        detail_url = response['Location']
+        created = response.json()
+        self.assertEqual(created['ambient_temp_start'], 0)
+        self.assertIsNone(created['duration_seconds'])
+        self.assertEqual(client.get(detail_url).json(), created)
+        self.assertEqual(client.get(self.api_url).json()['results'], [created])
+
+        data = {**self.start, 'end_time': '2026-09-10T10:15:30', 'grain_moisture_end': 12.5}
+        response = client.put(
+            detail_url, data, content_type='application/json', HTTP_ACCEPT_LANGUAGE='fi', **csrf_header,
+        )
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json()['duration_seconds'], 7200)
+        self.assertEqual(response.json()['grain_moisture_end'], 12.5)
+        self.assertEqual(DryingEvent.objects.count(), 1)
+        self.assertEqual(client.get(reverse('drying_event_api', args=[999])).status_code, 404)
+
+    def test_api_rejects_invalid_times_and_measurements(self):
+        for data, field in [
+            ({'end_time': self.start['start_time']}, 'end_time'),
+            ({'ambient_temp_end': 5}, 'end_time'),
+            ({'ambient_temp_start': 10**400}, 'ambient_temp_start'),
+            ({'grain_moisture_start': 101}, 'grain_moisture_start'),
+            ({'start_time': '2026-09-10T08:15:30Z'}, 'start_time'),
+        ]:
+            with self.subTest(data=data):
+                response = self.client.post(self.api_url, {**self.start, **data}, content_type='application/json')
+                self.assertEqual(response.status_code, 400)
+                self.assertIn(field, response.json()['errors'])
+        self.assertFalse(DryingEvent.objects.exists())
+
+    def test_database_rejects_inconsistent_event(self):
+        start = datetime(2026, 9, 10, 8, 15, 30)
+        for invalid in ({'end_time': start}, {'grain_moisture_end': 12}):
+            with self.subTest(invalid=invalid), self.assertRaises(IntegrityError), transaction.atomic():
+                DryingEvent.objects.create(dryer_source='dryer-1', start_time=start, **invalid)
