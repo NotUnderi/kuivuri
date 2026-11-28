@@ -19,6 +19,7 @@
             <a href="{% url 'index' %}" {% if request.resolver_match.url_name == 'index' %}aria-current="page"{% endif %}>{% translate "Grain Dryer" %}</a>
             <a href="{% url 'machine_list' %}" {% if request.resolver_match.url_name == 'machine_list' %}aria-current="page"{% endif %}>{% translate "Vehicles" %}</a>
             <a href="{% url 'field_list' %}" {% if request.resolver_match.url_name == 'field_list' %}aria-current="page"{% endif %}>{% translate "Fields" %}</a>
+            <a href="{% url 'inventory_index' %}" {% if request.resolver_match.url_name == 'inventory_index' %}aria-current="page"{% endif %}>{% translate "Inventory" %}</a>
         </nav>
         <form class="language-switch" action="{% url 'set_language' %}" method="post"
               aria-label="{% translate 'Language' %}">

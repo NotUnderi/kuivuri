@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+{% load i18n %}
+
+{% block title %}{% translate "Inventory" %}{% endblock %}
+{% block content %}
+<header class="hero">
+    <h1>{% translate "Inventory" %}</h1>
+    {% if not demo_mode %}
+        <div class="actions">
+            {% if items and locations %}
+                <a class="button button-primary" href="{% url 'stock_receive' %}">{% translate "Receive stock" %}</a>
+                <a class="button" href="{% url 'stock_withdraw' %}">{% translate "Withdraw stock" %}</a>
+                {% if locations|length > 1 %}<a class="button" href="{% url 'stock_transfer' %}">{% translate "Transfer stock" %}</a>{% endif %}
+            {% endif %}
+            <a class="button" href="{% url 'stock_item_create' %}">{% translate "Add stock item" %}</a>
+            <a class="button" href="{% url 'stock_location_create' %}">{% translate "Add location" %}</a>
+        </div>
+        {% if not items or not locations %}<p>{% translate "Add an item and a location to start recording stock." %}</p>{% endif %}
+    {% endif %}
+</header>
+<div class="split">
+    <section class="panel">
+        <h2>{% translate "Stock balances" %}</h2>
+        <ul class="record-list">
+            {% for balance in balances %}
+                <li>
+                    <span><strong>{{ balance.item.name }}</strong><small>{{ balance.location.name }}</small></span>
+                    <strong>{{ balance.quantity|floatformat:"-5" }} {{ balance.item.get_base_unit_display }}</strong>
+                </li>
+            {% empty %}
+                <li class="muted">{% translate "No stock balances" %}</li>
+            {% endfor %}
+        </ul>
+    </section>
+    <section class="panel">
+        <h2>{% translate "Recent stock movements" %}</h2>
+        <ul class="record-list">
+            {% for movement in movements %}
+                <li>
+                    <span>
+                        <strong>{{ movement.item.name }}</strong>
+                        <small>{{ movement.occurred_at }}</small>
+                        <small>
+                            {% if movement.source %}{% translate "From" %} {{ movement.source.name }}{% endif %}
+                            {% if movement.destination %}{% translate "To" %} {{ movement.destination.name }}{% endif %}
+                        </small>
+                    </span>
+                    <strong>{{ movement.quantity|floatformat:"-5" }} {{ movement.item.get_base_unit_display }}</strong>
+                </li>
+            {% empty %}
+                <li class="muted">{% translate "No stock movements yet." %}</li>
+            {% endfor %}
+        </ul>
+    </section>
+    <section class="panel">
+        <h2>{% translate "Stock items" %}</h2>
+        <ul class="record-list">
+            {% for item in items %}
+                <li><strong>{{ item.name }}</strong><span>{{ item.get_category_display }} · {{ item.get_base_unit_display }}</span></li>
+            {% empty %}
+                <li class="muted">{% translate "No stock items yet." %}</li>
+            {% endfor %}
+        </ul>
+    </section>
+    <section class="panel">
+        <h2>{% translate "Locations" %}</h2>
+        <ul class="record-list">
+            {% for location in locations %}
+                <li><strong>{{ location.name }}</strong>{% if location.container %}<span>{% translate "Tank" %} · {{ location.container.capacity_litres|floatformat:"-5" }} L</span>{% endif %}</li>
+            {% empty %}
+                <li class="muted">{% translate "No stock locations yet." %}</li>
+            {% endfor %}
+        </ul>
+    </section>
+</div>
+{% endblock %}

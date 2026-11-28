@@ -19,6 +19,7 @@ from django.urls import include,path
 
 urlpatterns = [
     path('i18n/', include('django.conf.urls.i18n')),
+    path('inventory/', include('inventory.urls')),
     path('temps/', include("temps.urls")),
     path('', include("farm.urls")),
 ]

@@ -20,6 +20,7 @@
     {% if not demo_mode %}
         <div class="actions">
             <a class="button button-primary" href="{% url 'machine_create' %}">{% translate "Add vehicle" %}</a>
+            <a class="button" href="{% url 'inventory_index' %}">{% translate "Manage stock" %}</a>
         </div>
     {% endif %}
 </header>

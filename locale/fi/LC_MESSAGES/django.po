@@ -115,6 +115,15 @@ msgstr "Tuotantopanokset"
 msgid "Input Events"
 msgstr "Panoskirjaukset"
 
+msgid "Inventory"
+msgstr "Varasto"
+
+msgid "Item"
+msgstr "Nimike"
+
+msgid "Kilogram"
+msgstr "kg"
+
 msgid "Language"
 msgstr "Kieli"
 
@@ -123,6 +132,12 @@ msgstr "Anturien viimeisimmät lukemat"
 
 msgid "Latest temperatures"
 msgstr "Viimeisimmät lämpötilat"
+
+msgid "Litre"
+msgstr "l"
+
+msgid "Location"
+msgstr "Varastopaikka"
 
 msgid "Machine"
 msgstr "Kone"
@@ -175,6 +190,9 @@ msgstr "Ei koneita"
 msgid "No sensor readings yet."
 msgstr "Ei vielä anturilukemia."
 
+msgid "No stock balances"
+msgstr "Ei varastosaldoja"
+
 msgid "No work entries yet."
 msgstr "Ei vielä työkirjauksia."
 
@@ -187,8 +205,14 @@ msgstr "Yhteenveto"
 msgid "Per Field Yields"
 msgstr "Sadot pelloittain"
 
+msgid "Piece"
+msgstr "kpl"
+
 msgid "Plowing"
 msgstr "Kyntö"
+
+msgid "Quantity"
+msgstr "Määrä"
 
 msgid "Reading type"
 msgstr "Mittaustyyppi"
@@ -231,6 +255,9 @@ msgstr "Starttilannoitteen määrä"
 
 msgid "Statistics"
 msgstr "Tilastot"
+
+msgid "Tank"
+msgstr "Säiliö"
 
 msgid "Tank capacity (L)"
 msgstr "Säiliön tilavuus (l)"
@@ -289,8 +316,95 @@ msgstr "Ajoneuvot"
 msgid "Add vehicle"
 msgstr "Lisää ajoneuvo"
 
+msgid "Manage stock"
+msgstr "Hallitse varastoa"
+
 msgid "View records"
 msgstr "Näytä kirjaukset"
+
+msgid "Base unit"
+msgstr "Perusyksikkö"
+
+msgid "Category"
+msgstr "Tuoteryhmä"
+
+msgid "Leave blank for a shelf, bin, or other storage location."
+msgstr "Jätä tyhjäksi, jos paikka on hylly, laatikko tai muu varastopaikka."
+
+msgid "From"
+msgstr "Lähtöpaikka"
+
+msgid "To"
+msgstr "Kohde"
+
+msgid "Choose a different destination."
+msgstr "Valitse toinen kohde."
+
+msgid "Add stock item"
+msgstr "Lisää varastonimike"
+
+msgid "Stock item added."
+msgstr "Varastonimike lisätty."
+
+msgid "Add location"
+msgstr "Lisää varastopaikka"
+
+msgid "Stock location added."
+msgstr "Varastopaikka lisätty."
+
+msgid "Receive stock"
+msgstr "Kirjaa vastaanotto"
+
+msgid "Withdraw stock"
+msgstr "Kirjaa otto"
+
+msgid "Transfer stock"
+msgstr "Siirrä varastoa"
+
+msgid "There is insufficient stock at the source location."
+msgstr "Lähtöpaikassa ei ole riittävästi varastoa."
+
+msgid "The resulting stock balance is too large."
+msgstr "Uusi varastosaldo on liian suuri."
+
+msgid "Stock movement recorded."
+msgstr "Varastotapahtuma kirjattu."
+
+msgid "Engine oil"
+msgstr "Moottoriöljy"
+
+msgid "Hydraulic oil"
+msgstr "Hydrauliöljy"
+
+msgid "Spare part"
+msgstr "Varaosa"
+
+msgid "Other"
+msgstr "Muu"
+
+msgid "Add an item and a location to start recording stock."
+msgstr "Lisää nimike ja varastopaikka, jotta voit kirjata varastotapahtumia."
+
+msgid "Stock balances"
+msgstr "Varastosaldot"
+
+msgid "Recent stock movements"
+msgstr "Viimeisimmät varastotapahtumat"
+
+msgid "No stock movements yet."
+msgstr "Ei vielä varastotapahtumia."
+
+msgid "Stock items"
+msgstr "Varastonimikkeet"
+
+msgid "No stock items yet."
+msgstr "Ei vielä varastonimikkeitä."
+
+msgid "Locations"
+msgstr "Varastopaikat"
+
+msgid "No stock locations yet."
+msgstr "Ei vielä varastopaikkoja."
 
 msgid "Cancel"
 msgstr "Peruuta"
