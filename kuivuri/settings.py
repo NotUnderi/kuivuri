@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
     'temps.apps.TempsConfig',
     'farm.apps.FarmConfig',
+    'inventory.apps.InventoryConfig',
     'chartjs'
 ]
 
