@@ -1,3 +1,4 @@
+from django.core.management import CommandError, call_command
 from django.test import Client, TestCase, override_settings
 from django.urls import reverse
 from django.utils import timezone
@@ -43,6 +44,10 @@ class FarmLocalizationTests(TestCase):
         }, HTTP_ACCEPT_LANGUAGE='fi')
         self.assertRedirects(response, reverse('fuel_list'))
         self.assertEqual(FuelEvent.objects.get().fuel_amount, 12.5)
+
+    def test_seeder_is_disabled_for_normal_settings(self):
+        with self.assertRaisesMessage(CommandError, 'kuivuri.demo_settings'):
+            call_command('seed_demo')
 
     def test_dashboard_vehicle_action_creates_a_vehicle(self):
         path = reverse('machine_create')
