@@ -14,6 +14,8 @@ Use the API to submit sensor readings and fuel meter reports, retrieve recent ch
 
 Keep the repeated `/temps` segment in telemetry paths. Demo mode (`kuivuri.demo_settings`) serves synthetic chart data, fuel estimates, and drying events from its separate database. Write methods are available in normal mode. Farm and inventory records are available through HTML pages. For MCU setup and commissioning, see [Grain dryer telemetry implementation](GRAIN_DRYER_IMPLEMENTATION.md).
 
+For Uno R3 sensor nodes and a SIM7600 gateway, see [Arduino Uno telemetry](arduino/README.md).
+
 ## Run locally
 
 From the repository root, install the Django app dependencies and apply migrations to the local database. In the shell that starts Django, set `API_SECRET` to the shared value your sensor client will use. The server can also read the value from the repository's `.env` file.
